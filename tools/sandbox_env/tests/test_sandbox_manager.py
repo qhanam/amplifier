@@ -1,8 +1,6 @@
 """Unit tests for sandbox operations (with mocked git)."""
 
 import subprocess
-from datetime import UTC
-from datetime import datetime
 from pathlib import Path
 from unittest.mock import MagicMock
 from unittest.mock import patch
@@ -14,7 +12,6 @@ from ..exceptions import SandboxExistsError
 from ..exceptions import SandboxNotFoundError
 from ..models import SandboxConfig
 from ..sandbox_manager import _GIT_EXECUTABLE
-from ..sandbox_manager import _MAKE_EXECUTABLE
 from ..sandbox_manager import SandboxManager
 from ..state_manager import StateManager
 
@@ -51,6 +48,7 @@ class TestSandboxManager:
         tmp_path: Path,
     ) -> None:
         """Test successful sandbox creation."""
+
         # Mock subprocess to create directory on git clone
         def mock_subprocess(cmd, *args, **kwargs):
             if _GIT_EXECUTABLE in cmd and "clone" in cmd:
@@ -84,6 +82,7 @@ class TestSandboxManager:
         sandbox_config: SandboxConfig,
     ) -> None:
         """Test error when sandbox name exists."""
+
         # Mock subprocess to create directory on git clone
         def mock_subprocess(cmd, *args, **kwargs):
             if _GIT_EXECUTABLE in cmd and "clone" in cmd:
@@ -245,6 +244,7 @@ class TestSandboxManager:
         tmp_path: Path,
     ) -> None:
         """Test listing sandboxes."""
+
         # Mock subprocess to create directory on git clone
         def mock_subprocess(cmd, *args, **kwargs):
             if _GIT_EXECUTABLE in cmd and "clone" in cmd:
