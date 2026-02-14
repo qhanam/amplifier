@@ -8,7 +8,6 @@ from typing import Self
 
 from .config import BRANCH_PREFIX
 from .config import SANDBOX_PREFIX
-from .exceptions import InvalidProjectPathError
 
 
 @dataclass
@@ -50,7 +49,7 @@ class SandboxConfig:
         # Extract last part after / or :
         if "/" in url:
             return url.split("/")[-1]
-        elif ":" in url:
+        if ":" in url:
             # Handle git@host:user/repo format
             parts = url.split(":")
             if len(parts) >= 2 and "/" in parts[-1]:
